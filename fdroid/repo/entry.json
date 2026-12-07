@@ -1,1 +1,11 @@
-{"timestamp": 1796316317690, "version": 30000, "index": {"name": "/index-v2.json", "sha256": "eb2bedd12afe0877effa6c3e8921c5e7d3a26932745cf1968cbffcc3ad29a92d", "size": 27136, "numPackages": 4}, "diffs": {}}
+{
+    "timestamp": 1796316317690,
+    "version": 30000,
+    "index": {
+        "name": "/index-v2.json",
+        "sha256": "eb2bedd12afe0877effa6c3e8921c5e7d3a26932745cf1968cbffcc3ad29a92d",
+        "size": 27136,
+        "numPackages": 4
+    },
+    "diffs": {}
+}
