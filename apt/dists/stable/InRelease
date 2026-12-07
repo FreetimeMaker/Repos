@@ -4,7 +4,7 @@ Hash: SHA256
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Mon, 07 Dec 2026 12:16:35 +0000
+Date: Mon, 07 Dec 2026 13:31:35 +0000
 Label: Freetime
 Origin: Freetime
 Suite: stable
@@ -22,15 +22,15 @@ SHA512:
  cf702d75c7ef9e7bb58bdcf54f8705c4261e5d4a6a2329b729333ae424caf52ca10b3233bc30973454446827ad0754b2818fe7cc4461332cadc67a9736732b66              514 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQGzBAEBCAAdFiEE4Me4T6+Km9dO0NQFkvBrECPwgpoFAmsWo6MACgkQkvBrECPw
-gpqzMwv/SL8a79xGGXDnlPMSs4ZcTkzZenZIUKsCC36wc9sa+NYIVtuAvT5wq3iQ
-e2tyC5sNK9zxfLxnbsAgcDu4Y5dIrWIkV1NHz8i4Q9GQkdUiHSpot/EYSmVzLsqP
-O4JaLkCfDyrTf7FHyWqbi8ZYJEzi0pn+fHaMzVtlQekL6OusFW6ZwZKExLuLKtFu
-xSrdYg435muzInQWw6p1mMnPuKvCtNZlGtE+cvilotnw/3UwaN23NHaR3NIRNkhP
-gIq4pOA33pxee+sZwrysZP6PXcU/bmMR1pcZkIoyNpjIipM3ujqW1eHRDvVG2wbn
-aT623Lt91uckoXXVA9ens4V3EewHfDSO/w6ZAskQJrh/sJMwFWeIddUNMIUO3TvA
-AEhdeH5O1CYjKDYVhfBU6xILFKJntFItHL33VPF4H13pVeM/LTjjYH3A25tEwX97
-p8QBvb/xVJcNENMutRK+d3044h5h4umDrDgkqooSi9mSG/NQyB4QdYex9NTCAjOK
-K7JOfEdr
-=A2qi
+iQGzBAEBCAAdFiEE4Me4T6+Km9dO0NQFkvBrECPwgpoFAmsWtTcACgkQkvBrECPw
+gppsOwwAvZnrtbSSwR4pSCS3d+a1sH7qDZ7da2F8qZaP4uhB8/8qakmZAoC0hjF4
+L5Zg8hn7kiLYqPJJq3Qtj4ziSEjMoi1MvwcU54I7dWqJAN0oQtjJxYAG7RVzeibf
+ds+pZ9EbZCAK4q56seE7s+yOrkJCiCvobzDhqQhuHpCBGKhotWgrNGcGFH+/BiNm
+bT2UabeyjQKxcjs3aw6U7s+HVeQIetRyL8kAekD1gr/5z0i956DTfjcdJmwRwji+
+nC/DiTngqsSrJ7Syi625Ai4+UgRcFQm8eEgVp8rw+jL4xuXRJk1I+e8jjzuxELSu
+ZtRp2dUb/mLNtrwCXaDRuk4r6glfcXtDA72H7MrUNK5j6/ichodudlXuXpMHtev8
+dDY4Xmt0XJMI3yAwT3A3lFhQEHYjc10DY1sofqQmV6vQJpZueK3taNf1fUu2IX8e
+AtAbGmj6Jde4nHq37wKuoIEZvH3jvr6mZdBg4WkYxS6sx0irGKTHczVBkot7v4D6
+oFhHdYIo
+=3B8Q
 -----END PGP SIGNATURE-----
