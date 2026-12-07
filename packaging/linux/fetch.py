@@ -49,7 +49,9 @@ def validate(entries, extension):
             raise ValueError(
                 f"Expected a versioned GitHub release asset URL ending in .{extension}"
             )
-        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        if not isinstance(digest, str) or not re.fullmatch(
+            r"[0-9a-f]{64}", digest
+        ):
             raise ValueError("sha256 must contain 64 lowercase hex characters")
         filename = match[1]
         if filename in seen:
@@ -106,7 +108,8 @@ def resolve_latest(entry, extension):
     matches = [
         asset
         for asset in assets
-        if asset["name"].startswith(prefix) and asset["name"].endswith(f".{extension}")
+        if asset["name"].startswith(prefix)
+        and asset["name"].endswith(f".{extension}")
     ]
     if len(matches) != 1:
         raise ValueError(
@@ -120,9 +123,15 @@ def resolve_latest(entry, extension):
         or not re.fullmatch(FILENAME, name)
         or asset.get("browser_download_url") != url
     ):
-        raise ValueError(f"{repo}: invalid release asset name, state, or download URL")
-    if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
-        raise ValueError(f"{repo}: missing or invalid SHA-256 digest for {name}")
+        raise ValueError(
+            f"{repo}: invalid release asset name, state, or download URL"
+        )
+    if not isinstance(digest, str) or not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", digest
+    ):
+        raise ValueError(
+            f"{repo}: missing or invalid SHA-256 digest for {name}"
+        )
     return {"url": url, "sha256": digest.removeprefix("sha256:")}
 
 
@@ -130,9 +139,12 @@ def resolve(entries, extension):
     if not isinstance(entries, list):
         raise ValueError("Manifest entries must be an array")
     entries = [
-        resolve_latest(entry, extension)
-        if isinstance(entry, dict) and entry.keys() == {"github_latest", "asset_prefix"}
-        else entry
+        (
+            resolve_latest(entry, extension)
+            if isinstance(entry, dict)
+            and entry.keys() == {"github_latest", "asset_prefix"}
+            else entry
+        )
         for entry in entries
     ]
     return sorted(validate(entries, extension))
@@ -171,8 +183,12 @@ def main(kind, work):
     state = (
         json.dumps(
             {
-                "fingerprint": os.environ.get("LINUX_GPG_FINGERPRINT", "").upper(),
-                "assets": [{"url": url, "sha256": digest} for url, digest, _ in assets],
+                "fingerprint": os.environ.get(
+                    "LINUX_GPG_FINGERPRINT", ""
+                ).upper(),
+                "assets": [
+                    {"url": url, "sha256": digest} for url, digest, _ in assets
+                ],
             },
             indent=2,
         )
@@ -187,7 +203,9 @@ def main(kind, work):
         and state_file.is_file()
         and state_file.read_text() == state
     ):
-        print(f"{kind} sources and signing fingerprint unchanged; skipping rebuild.")
+        print(
+            f"{kind} sources and signing fingerprint unchanged; skipping rebuild."
+        )
     else:
         stage(work / kind / subdir, assets)
         (work / state_file.name).write_text(state)

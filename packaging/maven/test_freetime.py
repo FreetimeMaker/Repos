@@ -27,7 +27,9 @@ def stage(root, version, unified=False, modules=MODULES):
                 (release / f"{name}-{version}.{extension}").write_text(payload)
             if unified:
                 for classifier in ("android.aar", "desktop.jar"):
-                    (release / f"{name}-{version}-{classifier}").write_text(version)
+                    (release / f"{name}-{version}-{classifier}").write_text(
+                        version
+                    )
             (artifact / "maven-metadata.xml").write_text(
                 f"<metadata><groupId>com.freetime</groupId><artifactId>{name}</artifactId>"
                 f"<versioning><latest>{version}</latest><release>{version}</release>"
@@ -72,10 +74,16 @@ class FreetimeTest(unittest.TestCase):
             self.assertGreater(import_release(staged, output, version), 0)
             for module in modules:
                 stem = (
-                    output / "com/freetime" / module / version / f"{module}-{version}"
+                    output
+                    / "com/freetime"
+                    / module
+                    / version
+                    / f"{module}-{version}"
                 )
                 for suffix in (".pom", "-android.aar", "-desktop.jar"):
-                    self.assertTrue(stem.with_name(stem.name + suffix).is_file())
+                    self.assertTrue(
+                        stem.with_name(stem.name + suffix).is_file()
+                    )
 
     def test_merge_preserves_releases_and_regenerates_metadata_checksums(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -83,14 +91,21 @@ class FreetimeTest(unittest.TestCase):
             output = root / "maven"
             for version in ("4.0.0", "4.0.1"):
                 stage(root / version, version)
-                self.assertGreater(import_release(root / version, output, version), 0)
+                self.assertGreater(
+                    import_release(root / version, output, version), 0
+                )
             artifact = output / "com/freetime/Core"
-            self.assertEqual((artifact / "4.0.0/Core-4.0.0.jar").read_text(), "4.0.0")
+            self.assertEqual(
+                (artifact / "4.0.0/Core-4.0.0.jar").read_text(), "4.0.0"
+            )
             metadata = artifact / "maven-metadata.xml"
             self.assertEqual(
-                metadata_versions(metadata, "com/freetime/Core"), {"4.0.0", "4.0.1"}
+                metadata_versions(metadata, "com/freetime/Core"),
+                {"4.0.0", "4.0.1"},
             )
-            self.assertEqual(xml_root(metadata).findtext("versioning/latest"), "4.0.1")
+            self.assertEqual(
+                xml_root(metadata).findtext("versioning/latest"), "4.0.1"
+            )
             self.assertEqual(
                 metadata.with_suffix(".xml.sha256").read_text(),
                 hashlib.sha256(metadata.read_bytes()).hexdigest(),
@@ -101,7 +116,9 @@ class FreetimeTest(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "refusing to overwrite"):
                 import_release(root / "4.0.1", output, "4.0.1")
-            self.assertEqual((artifact / "4.0.1/Core-4.0.1.jar").read_text(), "4.0.1")
+            self.assertEqual(
+                (artifact / "4.0.1/Core-4.0.1.jar").read_text(), "4.0.1"
+            )
 
     def test_unified_publication_requires_both_target_binaries(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -109,7 +126,9 @@ class FreetimeTest(unittest.TestCase):
             stage(staged, "4.0.1", unified=True)
             target = Path("com/freetime/Core/4.0.1/Core-4.0.1-desktop.jar")
             (staged / target).unlink()
-            with self.assertRaisesRegex(ValueError, "missing staged file.*desktop.jar"):
+            with self.assertRaisesRegex(
+                ValueError, "missing staged file.*desktop.jar"
+            ):
                 import_release(staged, output, "4.0.1")
             self.assertFalse(output.exists())
             (staged / target).write_text("desktop")
@@ -120,7 +139,10 @@ class FreetimeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             staged, output = Path(temp) / "staged", Path(temp) / "maven"
             stage(staged, "4.0.0")
-            (staged / "com/freetime/Core-android/4.0.0/Core-android-4.0.0.aar").unlink()
+            (
+                staged
+                / "com/freetime/Core-android/4.0.0/Core-android-4.0.0.aar"
+            ).unlink()
             with self.assertRaisesRegex(ValueError, "missing staged file"):
                 import_release(staged, output, "4.0.0")
             self.assertFalse(output.exists())

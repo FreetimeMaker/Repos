@@ -26,17 +26,29 @@ def package_catalog(site):
                     manifest = version["manifest"]
                     code = manifest["versionCode"]
                     title = manifest.get("versionName")
-                    versions.add((code, f"{title} ({code})" if title else str(code)))
-                apps[app_id] = (name, [title for _, title in sorted(versions, reverse=True)])
+                    versions.add(
+                        (code, f"{title} ({code})" if title else str(code))
+                    )
+                apps[app_id] = (
+                    name,
+                    [title for _, title in sorted(versions, reverse=True)],
+                )
 
     apt = defaultdict(set)
     for index in (site / "apt/dists").glob("*/main/binary-*/Packages.gz"):
         with gzip.open(index, "rt", encoding="utf-8") as stream:
             for stanza in stream.read().split("\n\n"):
-                fields = dict(line.split(": ", 1) for line in stanza.splitlines()
-                              if line.startswith(("Package: ", "Version: ", "Architecture: ")))
+                fields = dict(
+                    line.split(": ", 1)
+                    for line in stanza.splitlines()
+                    if line.startswith(
+                        ("Package: ", "Version: ", "Architecture: ")
+                    )
+                )
                 if fields:
-                    apt[fields["Package"]].add(f"{fields['Version']} · {fields['Architecture']}")
+                    apt[fields["Package"]].add(
+                        f"{fields['Version']} · {fields['Architecture']}"
+                    )
 
     yum = defaultdict(set)
     for index in (site / "yum").glob("*/repodata/repomd.xml"):
@@ -66,13 +78,22 @@ def package_catalog(site):
         *group, artifact, version, _ = pom.relative_to(maven).parts
         artifacts[f"{'.'.join(group)}:{artifact}"].add(version)
     return {
-        "fdroid": [(name, app_id, versions) for app_id, (name, versions) in apps.items()],
+        "fdroid": [
+            (name, app_id, versions)
+            for app_id, (name, versions) in apps.items()
+        ],
         **{
-            kind: [(name, "", sorted(versions)) for name, versions in packages.items()]
-            for kind, packages in (("apt", apt), ("yum", yum), ("maven", artifacts))
+            kind: [
+                (name, "", sorted(versions))
+                for name, versions in packages.items()
+            ]
+            for kind, packages in (
+                ("apt", apt),
+                ("yum", yum),
+                ("maven", artifacts),
+            )
         },
     }
-
 
 
 def render(site):
@@ -89,12 +110,18 @@ def render(site):
             html,
         )
         if matches != 1:
-            raise ValueError(f"Expected one package count placeholder for {name}")
+            raise ValueError(
+                f"Expected one package count placeholder for {name}"
+            )
         rows = []
         for title, detail, versions in sorted(
             entries, key=lambda entry: (entry[0].casefold(), entry)
         ):
-            suffix = f"<small><code>{escape(detail)}</code></small>" if detail else ""
+            suffix = (
+                f"<small><code>{escape(detail)}</code></small>"
+                if detail
+                else ""
+            )
             releases = ", ".join(escape(version) for version in versions)
             rows.append(
                 f"<li><span>{escape(title)}</span>{suffix}"
@@ -107,7 +134,9 @@ def render(site):
         )
         marker = f"<!-- catalog:{name} -->"
         if html.count(marker) != 1:
-            raise ValueError(f"Expected one package list placeholder for {name}")
+            raise ValueError(
+                f"Expected one package list placeholder for {name}"
+            )
         html = html.replace(marker, listing)
     page.write_text(html, encoding="utf-8")
 

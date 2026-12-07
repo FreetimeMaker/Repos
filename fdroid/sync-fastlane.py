@@ -11,7 +11,12 @@ from urllib.parse import quote, urlencode
 
 import yaml
 
-TEXT_FILES = {"title.txt", "short_description.txt", "full_description.txt", "video.txt"}
+TEXT_FILES = {
+    "title.txt",
+    "short_description.txt",
+    "full_description.txt",
+    "video.txt",
+}
 IMAGE_DIRS = {
     "phoneScreenshots",
     "sevenInchScreenshots",
@@ -30,7 +35,9 @@ def api(endpoint):
 
 
 def entries(repo, path, ref):
-    result = api(f"repos/{repo}/contents/{quote(path)}?{urlencode({'ref': ref})}")
+    result = api(
+        f"repos/{repo}/contents/{quote(path)}?{urlencode({'ref': ref})}"
+    )
     if not isinstance(result, list):
         raise ValueError(f"Expected directory: {path}")
     for entry in result:
@@ -67,8 +74,13 @@ def sync(repo, app, ref):
                             and name.stem in IMAGE_STEMS
                             and name.suffix.lower() in IMAGE_SUFFIXES
                         ):
-                            pending[Path("images") / name] = download(repo, image)
-                        elif image["type"] == "dir" and image["name"] in IMAGE_DIRS:
+                            pending[Path("images") / name] = download(
+                                repo, image
+                            )
+                        elif (
+                            image["type"] == "dir"
+                            and image["name"] in IMAGE_DIRS
+                        ):
                             directory = Path("images") / name
                             screenshot_dirs.append(directory)
                             for screenshot in entries(repo, image["path"], ref):
@@ -77,8 +89,8 @@ def sync(repo, app, ref):
                                     and Path(screenshot["name"]).suffix.lower()
                                     in IMAGE_SUFFIXES
                                 ):
-                                    pending[directory / screenshot["name"]] = download(
-                                        repo, screenshot
+                                    pending[directory / screenshot["name"]] = (
+                                        download(repo, screenshot)
                                     )
         except (subprocess.CalledProcessError, ValueError, KeyError) as error:
             print(

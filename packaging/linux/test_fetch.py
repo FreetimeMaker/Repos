@@ -52,9 +52,15 @@ class FetchTests(unittest.TestCase):
             {"digest": "sha256:123"},
             {"state": "new"},
             {"name": "pkg_../bad.deb"},
-            {"browser_download_url": self.url.replace("Owner/Repo", "Other/Repo")},
+            {
+                "browser_download_url": self.url.replace(
+                    "Owner/Repo", "Other/Repo"
+                )
+            },
         ):
-            bad_releases.append(dict(self.release, assets=[dict(self.asset, **update)]))
+            bad_releases.append(
+                dict(self.release, assets=[dict(self.asset, **update)])
+            )
         for release in bad_releases:
             with (
                 self.subTest(release=release),
@@ -65,7 +71,9 @@ class FetchTests(unittest.TestCase):
 
     def test_checksum_mismatch_is_not_staged(self):
         def download(args, *, check):
-            Path(args[args.index("--output") + 1]).write_bytes(b"unexpected bytes")
+            Path(args[args.index("--output") + 1]).write_bytes(
+                b"unexpected bytes"
+            )
 
         with (
             tempfile.TemporaryDirectory() as tmp,
@@ -82,12 +90,17 @@ class FetchTests(unittest.TestCase):
             manifest = root / "sources.json"
             manifest.write_text(json.dumps({"apt": [self.source], "yum": []}))
             output = root / "output"
-            env = {"GITHUB_OUTPUT": str(output), "LINUX_GPG_FINGERPRINT": "a" * 40}
+            env = {
+                "GITHUB_OUTPUT": str(output),
+                "LINUX_GPG_FINGERPRINT": "a" * 40,
+            }
             state = root / "apt-source-state.json"
             with (
                 patch.object(fetch, "ROOT", root),
                 patch.dict(fetch.os.environ, env, clear=True),
-                patch.object(fetch, "latest_release", return_value=self.release),
+                patch.object(
+                    fetch, "latest_release", return_value=self.release
+                ),
                 patch.object(fetch, "stage") as stage,
             ):
                 for event, changed, expected in [
@@ -111,7 +124,8 @@ class FetchTests(unittest.TestCase):
                         fetch.main("apt", work)
                         self.assertEqual(stage.called, expected)
                         self.assertEqual(
-                            output.read_text(), f"ready={str(expected).lower()}\n"
+                            output.read_text(),
+                            f"ready={str(expected).lower()}\n",
                         )
                         if expected:
                             (work / state.name).replace(state)

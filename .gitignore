@@ -32,5 +32,6 @@ __pycache__/
 node_modules/
 /winget/*.pfx
 /winget/*.p12
+/winget/freetime-maker.crt
 /winget/temp_secrets/
 /winget/catalog.generated.json

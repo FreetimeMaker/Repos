@@ -21,7 +21,9 @@ SEGMENT = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*\Z")
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise ValueError("source redirected; use its final HTTPS repository URL")
+        raise ValueError(
+            "source redirected; use its final HTTPS repository URL"
+        )
 
 
 def unique_keys(pairs):
@@ -88,7 +90,9 @@ def plan(manifest):
                 or not isinstance(digest, str)
                 or not re.fullmatch(r"[0-9a-f]{64}", digest)
             ):
-                raise ValueError(f"duplicate path or invalid SHA-256: {relative}")
+                raise ValueError(
+                    f"duplicate path or invalid SHA-256: {relative}"
+                )
             if parts[-1] == METADATA:
                 artifact = "/".join(parts[:-1])
                 artifacts.setdefault(artifact, set())
@@ -98,7 +102,9 @@ def plan(manifest):
                 artifact_id, version, name = parts[-3:]
                 stem = f"{artifact_id}-{version}"
                 if version.upper().endswith("-SNAPSHOT") or not re.fullmatch(
-                    re.escape(stem) + r"(?:-[A-Za-z0-9_+.-]+)?\.[A-Za-z0-9_+.-]+", name
+                    re.escape(stem)
+                    + r"(?:-[A-Za-z0-9_+.-]+)?\.[A-Za-z0-9_+.-]+",
+                    name,
                 ):
                     raise ValueError(f"not a Maven release file: {relative}")
                 artifact = "/".join(parts[:-2])
@@ -115,7 +121,9 @@ def plan(manifest):
 
 
 def hashes(path):
-    digests = {name: hashlib.new(name, usedforsecurity=False) for name in CHECKSUMS}
+    digests = {
+        name: hashlib.new(name, usedforsecurity=False) for name in CHECKSUMS
+    }
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             for digest in digests.values():
@@ -133,7 +141,9 @@ def xml_root(path):
 def metadata_versions(path, artifact):
     root = xml_root(path)
     group, name = artifact.rsplit("/", 1)
-    versions = {node.text for node in root.findall("versioning/versions/version")}
+    versions = {
+        node.text for node in root.findall("versioning/versions/version")
+    }
     if (
         root.tag != "metadata"
         or root.findtext("groupId") != group.replace("/", ".")
@@ -144,7 +154,9 @@ def metadata_versions(path, artifact):
     for field in ("latest", "release"):
         value = root.findtext(f"versioning/{field}")
         if value is not None and value not in versions:
-            raise ValueError(f"metadata {field} is not a listed version for {artifact}")
+            raise ValueError(
+                f"metadata {field} is not a listed version for {artifact}"
+            )
     return versions
 
 
@@ -156,7 +168,9 @@ def sync(manifest, output, local=None):
     pending = {}
     with tempfile.TemporaryDirectory(dir=output.parent) as work:
         staging = Path(work)
-        for index, (relative, (url, expected)) in enumerate(sorted(files.items())):
+        for index, (relative, (url, expected)) in enumerate(
+            sorted(files.items())
+        ):
             target = checked_path(output, relative)
             staged = staging / str(index)
             if target.exists() and hashes(target)["sha256"] == expected:
@@ -176,7 +190,9 @@ def sync(manifest, output, local=None):
                     while block := stream.read(1024 * 1024):
                         remaining -= len(block)
                         if remaining < 0:
-                            raise ValueError(f"file exceeds size limit: {relative}")
+                            raise ValueError(
+                                f"file exceeds size limit: {relative}"
+                            )
                         writer.write(block)
                 payload = staged
                 pending[target] = staged
@@ -218,7 +234,9 @@ def sync(manifest, output, local=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=HERE / "sources.json")
-    parser.add_argument("--output", type=Path, default=HERE.parents[1] / "maven")
+    parser.add_argument(
+        "--output", type=Path, default=HERE.parents[1] / "maven"
+    )
     parser.add_argument(
         "--local-repository",
         type=Path,

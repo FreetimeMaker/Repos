@@ -14,7 +14,9 @@ def prune(metadata=Path("metadata"), app=None):
                 (
                     path
                     for path in changelogs.glob("*.txt")
-                    if path.is_file() and path.stem.isascii() and path.stem.isdecimal()
+                    if path.is_file()
+                    and path.stem.isascii()
+                    and path.stem.isdecimal()
                 ),
                 key=lambda path: (int(path.stem), path.name),
                 reverse=True,

@@ -36,7 +36,6 @@
                 <a href="#apt">APT</a>
                 <a href="#yum">YUM/DNF</a>
                 <a href="#maven">Maven/Gradle</a>
-                <a href="#winget">WinGet</a>
             </nav>
         </header>
         <main id="packages" aria-label="Repository setup">
@@ -172,29 +171,6 @@ gpgkey=https://repo.free-time.me/yum/x86_64/public.asc</code></pre>
     maven { url = uri("https://repo.free-time.me/maven") }
 }</code></pre>
                 </details>
-            </section>
-            <section class="package" id="winget">
-                <p class="eyebrow">Windows · x64</p>
-                <h2>WinGet</h2>
-                <p>
-                    <a
-                        href="winget/manifests/f/FreetimeMaker/XMRiGUI/2.0.0/FreetimeMaker.XMRiGUI.yaml"
-                        >Download the XMRiGUI 2.0.0 manifest</a
-                    >, or see the
-                    <a
-                        href="https://github.com/FreetimeMaker/Repoitories/blob/main/winget/README.md"
-                        >WinGet source setup</a
-                    >.
-                </p>
-                <p>
-                    If you have enabled local manifests in WinGet, install from
-                    the downloaded file:
-                </p>
-                <pre><code>winget install --manifest .\FreetimeMaker.XMRiGUI.yaml --interactive</code></pre>
-                <p>
-                    The upstream installer is unsigned and displays a notice
-                    during setup.
-                </p>
             </section>
         </main>
         <footer><p>&copy; 2026 Freetime Maker</p></footer>

@@ -26,7 +26,14 @@ from sync import (
 STATE = HERE / "freetime-core.tag"
 OUTPUT = HERE.parents[1] / "maven"
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
-MODULES = ("Core", "Design", "Browser", "Donations", "FreetimeWarn", "Notifications")
+MODULES = (
+    "Core",
+    "Design",
+    "Browser",
+    "Donations",
+    "FreetimeWarn",
+    "Notifications",
+)
 MODULES_SINCE_4_1_0 = ("Store", "Updater", "Games")
 
 
@@ -45,7 +52,8 @@ def latest_tag(lines):
     peeled = {}
     for line in lines:
         match = re.fullmatch(
-            rf"([0-9a-f]{{40}})\trefs/tags/(v{VERSION})(\^\{{\}})?", line.rstrip("\n")
+            rf"([0-9a-f]{{40}})\trefs/tags/(v{VERSION})(\^\{{\}})?",
+            line.rstrip("\n"),
         )
         if match:
             commit, tag, dereferenced = match.groups()
@@ -58,12 +66,17 @@ def latest_tag(lines):
 
 def already_published(tag, state):
     key = tag_key(tag)
-    return state.exists() and tag_key(state.read_text(encoding="ascii").strip()) >= key
+    return (
+        state.exists()
+        and tag_key(state.read_text(encoding="ascii").strip()) >= key
+    )
 
 
 def merged_metadata(incoming, existing, artifact, version):
     if metadata_versions(incoming, artifact) != {version}:
-        raise ValueError(f"staged metadata must list only {version}: {artifact}")
+        raise ValueError(
+            f"staged metadata must list only {version}: {artifact}"
+        )
     if not existing.exists():
         return incoming.read_bytes(), {version}
     versions = metadata_versions(existing, artifact)
@@ -128,13 +141,17 @@ def import_release(staged, output, version):
         modules += MODULES_SINCE_4_1_0
     roots = set(modules)
     targets = {
-        module + suffix for module in modules for suffix in ("-android", "-desktop")
+        module + suffix
+        for module in modules
+        for suffix in ("-android", "-desktop")
     }
     # Unified releases attach target binaries to the root Maven coordinate.
     split = bool(targets & artifacts.keys())
     expected = roots | targets if split else roots
     if missing := expected - artifacts.keys():
-        raise ValueError(f"missing staged publications: {', '.join(sorted(missing))}")
+        raise ValueError(
+            f"missing staged publications: {', '.join(sorted(missing))}"
+        )
 
     # Feed the existing importer a local manifest so it performs its normal layout,
     # checksum and immutable-release checks before installing any files.
@@ -196,7 +213,9 @@ def import_release(staged, output, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("select", help="read git ls-remote --tags output from stdin")
+    commands.add_parser(
+        "select", help="read git ls-remote --tags output from stdin"
+    )
     publish = commands.add_parser("publish", help="import a staged repository")
     publish.add_argument("tag")
     publish.add_argument("staged", type=Path)
@@ -205,7 +224,9 @@ def main():
         if args.command == "select":
             tag, commit = latest_tag(sys.stdin)
             if already_published(tag, STATE):
-                print(f"{tag}: already at or beyond this release", file=sys.stderr)
+                print(
+                    f"{tag}: already at or beyond this release", file=sys.stderr
+                )
             else:
                 print(f"tag={tag}\ncommit={commit}")
         elif not already_published(args.tag, STATE):

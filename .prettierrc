@@ -8,5 +8,6 @@
             prettier-plugin-yaml,
             prettier-plugin-markdown-compact-tables,
             prettier-plugin-powershell,
+            prettier-py,
         ],
 }

@@ -22,11 +22,16 @@ class SyncTests(unittest.TestCase):
         self.manifest.write_text(
             json.dumps(
                 {
-                    "sources": []
-                    if entries is None
-                    else [
-                        {"base_url": "https://example.invalid/maven", "files": entries}
-                    ]
+                    "sources": (
+                        []
+                        if entries is None
+                        else [
+                            {
+                                "base_url": "https://example.invalid/maven",
+                                "files": entries,
+                            }
+                        ]
+                    )
                 }
             ),
             encoding="utf-8",
@@ -45,7 +50,9 @@ class SyncTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("gradle"), "Gradle is not installed")
     def test_gradle_publication(self):
-        (self.root / "settings.gradle").write_text("rootProject.name = 'fixture'\n")
+        (self.root / "settings.gradle").write_text(
+            "rootProject.name = 'fixture'\n"
+        )
         (self.root / "build.gradle").write_text("""
 plugins { id 'java-library'; id 'maven-publish' }
 group = 'org.example'
@@ -70,9 +77,9 @@ publishing {
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         entries = {
-            file.relative_to(self.source).as_posix(): hashlib.sha256(
-                file.read_bytes()
-            ).hexdigest()
+            file.relative_to(self.source)
+            .as_posix(): hashlib.sha256(file.read_bytes())
+            .hexdigest()
             for file in self.source.rglob("*")
             if file.suffix in {".jar", ".pom", ".module", ".xml"}
         }
@@ -89,9 +96,12 @@ publishing {
         self.assertEqual(sync(self.manifest, self.target, self.source), 20)
         for path, digest in entries.items():
             self.assertEqual(
-                (self.target / path).read_bytes(), (self.source / path).read_bytes()
+                (self.target / path).read_bytes(),
+                (self.source / path).read_bytes(),
             )
-            self.assertEqual((self.target / (path + ".sha256")).read_text(), digest)
+            self.assertEqual(
+                (self.target / (path + ".sha256")).read_text(), digest
+            )
         # A repeat run needs no upstream access.
         self.assertEqual(sync(self.manifest, self.target), 0)
         self.write_manifest(bad)

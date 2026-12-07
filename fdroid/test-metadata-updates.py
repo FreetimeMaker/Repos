@@ -13,7 +13,9 @@ import yaml
 
 
 def versions_to_test(previous, candidate):
-    known = {int(build["versionCode"]): build for build in previous.get("Builds", [])}
+    known = {
+        int(build["versionCode"]): build for build in previous.get("Builds", [])
+    }
     versions = {
         int(build["versionCode"])
         for build in candidate.get("Builds", [])
@@ -22,7 +24,9 @@ def versions_to_test(previous, candidate):
     versions.add(int(candidate["CurrentVersionCode"]))
     for code in versions:
         builds = [
-            b for b in candidate.get("Builds", []) if int(b["versionCode"]) == code
+            b
+            for b in candidate.get("Builds", [])
+            if int(b["versionCode"]) == code
         ]
         if len(builds) != 1 or builds[0].get("disable"):
             raise ValueError(f"Expected one enabled build for version {code}")
@@ -30,7 +34,9 @@ def versions_to_test(previous, candidate):
 
 
 def main():
-    spec = importlib.util.spec_from_file_location("guard", "check-metadata-update.py")
+    spec = importlib.util.spec_from_file_location(
+        "guard", "check-metadata-update.py"
+    )
     guard = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(guard)
     output = Path("tested-updates")
@@ -57,7 +63,9 @@ def main():
                 with tempfile.TemporaryDirectory() as temporary:
                     staged = Path(temporary)
                     (staged / "metadata").mkdir()
-                    shutil.copyfile(candidate, staged / "metadata" / metadata.name)
+                    shutil.copyfile(
+                        candidate, staged / "metadata" / metadata.name
+                    )
                     if (metadata.parent / app).is_dir():
                         shutil.copytree(
                             metadata.parent / app, staged / "metadata" / app
@@ -91,7 +99,9 @@ def main():
         finally:
             metadata.write_bytes(original)
     # Keep the artifact nonempty even when no updates were found.
-    (output / "build-tests-complete.txt").write_text("All candidate builds passed.\n")
+    (output / "build-tests-complete.txt").write_text(
+        "All candidate builds passed.\n"
+    )
 
 
 if __name__ == "__main__":
