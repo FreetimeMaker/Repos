@@ -8,4 +8,5 @@ package-lock.json
 /maven/
 /fdroid/repo/
 /fdroid/archive/
+/winget/manifests/
 /packaging/linux/*-source-state.json

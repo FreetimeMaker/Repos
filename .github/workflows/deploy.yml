@@ -11,7 +11,7 @@ on:
                 apt/**,
                 yum/**,
                 maven/**,
-                winget/**,
+                winget/source.msix,
                 public.gpg,
                 favicons/**,
                 packaging/site-counts.py,
@@ -23,6 +23,7 @@ on:
             - Update APT repository
             - Update YUM repository
             - Update Maven repository
+            - Update WinGet repository
         branches: [main]
         types: [completed]
     workflow_dispatch:
@@ -85,7 +86,7 @@ jobs:
                     test -s "fdroid/$section/entry.jar"
                   done
                   paths=(index.html style.css CNAME favicons fdroid/repo)
-                  for path in apt yum maven winget public.gpg; do
+                  for path in apt yum maven winget/manifests winget/source.msix public.gpg; do
                     if git cat-file -e "HEAD:$path"; then paths+=("$path"); fi
                   done
                   mkdir _site
@@ -94,6 +95,16 @@ jobs:
                     --exclude='fdroid/repo/status' \
                     --exclude='fdroid/repo/*.log.gz'
                   test -s _site/fdroid/repo/index.png
+                  if [[ -f _site/winget/source.msix ]]; then
+                    unzip -tq _site/winget/source.msix
+                    entries=$(unzip -Z1 _site/winget/source.msix)
+                    for entry in AppxManifest.xml AppxSignature.p7x Public/index.db; do
+                      if ! grep -Fxq "$entry" <<< "$entries"; then
+                        echo "::error::Missing $entry in WinGet source.msix"
+                        exit 1
+                      fi
+                    done
+                  fi
                   touch _site/.nojekyll
                   if [[ -n "$(find _site -type l -print -quit)" ]]; then
                     echo '::error::The public package tree may not contain symlinks.'
