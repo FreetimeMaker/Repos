@@ -11,6 +11,7 @@ on:
                 apt/**,
                 yum/**,
                 maven/**,
+                winget/**,
                 public.gpg,
                 favicons/**,
                 packaging/site-counts.py,
@@ -84,7 +85,7 @@ jobs:
                     test -s "fdroid/$section/entry.jar"
                   done
                   paths=(index.html style.css CNAME favicons fdroid/repo)
-                  for path in apt yum maven public.gpg; do
+                  for path in apt yum maven winget public.gpg; do
                     if git cat-file -e "HEAD:$path"; then paths+=("$path"); fi
                   done
                   mkdir _site

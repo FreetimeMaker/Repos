@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+PackageIdentifier: FreetimeMaker.XMRiGUI
+PackageVersion: 2.0.0
+PackageLocale: en-US
+Publisher: Freetime Maker
+PublisherUrl: https://github.com/FreetimeMaker
+PackageName: XMRiGUI
+PackageUrl: https://github.com/FreetimeMaker/XMRiGUI-Windows
+License: GPL-3.0
+LicenseUrl: https://github.com/FreetimeMaker/XMRiGUI-Windows/blob/v2.0.0/LICENSE
+ShortDescription: Windows graphical frontend for the XMRig miner.
+InstallerType: inno
+Scope: machine
+MinimumOSVersion: 10.0.19041.0
+Installers:
+    - Architecture: x64
+      InstallerUrl: https://github.com/FreetimeMaker/XMRiGUI-Windows/releases/download/v2.0.0/XMRiGUI-Setup.exe
+      InstallerSha256: 54E1B187643D713275F38326FD71BA6817D1395147A0991C2A28B5295742E497
+      AppsAndFeaturesEntries:
+          - ProductCode: '{D3F7B29E-8A5E-4B9B-B8A1-D9F5E67C9242}_is1'
+ManifestType: singleton
+ManifestVersion: 1.6.0
