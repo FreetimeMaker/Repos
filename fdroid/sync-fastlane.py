@@ -30,7 +30,10 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 
 def api(endpoint):
     return json.loads(
-        subprocess.check_output(["gh", "api", endpoint], stderr=subprocess.PIPE)
+        subprocess.check_output(
+            ["gh", "api", endpoint],
+            stderr=subprocess.PIPE
+        )
     )
 
 
@@ -83,7 +86,11 @@ def sync(repo, app, ref):
                         ):
                             directory = Path("images") / name
                             screenshot_dirs.append(directory)
-                            for screenshot in entries(repo, image["path"], ref):
+                            for screenshot in entries(
+                                repo,
+                                image["path"],
+                                ref
+                            ):
                                 if (
                                     screenshot["type"] == "file"
                                     and Path(screenshot["name"]).suffix.lower()

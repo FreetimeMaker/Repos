@@ -10,3 +10,7 @@ package-lock.json
 /fdroid/archive/
 
 /packaging/linux/*-source-state.json
+
+# Valid Python syntax not supported by prettier-py 1.1.0.
+/packaging/linux/test_fetch.py
+/packaging/maven/freetime.py

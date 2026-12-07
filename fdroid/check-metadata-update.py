@@ -33,7 +33,10 @@ FORBIDDEN_MAVEN = (
 
 def blocked_builds(app, previous, updated):
     known = {
-        int(build["versionCode"]): build for build in previous.get("Builds", [])
+        int(build["versionCode"]): build for build in previous.get(
+            "Builds",
+            []
+        )
     }
     current = int(updated["CurrentVersionCode"])
     for build in updated.get("Builds", []):

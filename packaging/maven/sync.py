@@ -63,7 +63,10 @@ def plan(manifest):
     files = {}
     artifacts = {}
     for source in document["sources"]:
-        if not isinstance(source, dict) or set(source) != {"base_url", "files"}:
+        if not isinstance(source, dict) or set(source) != {
+            "base_url",
+            "files"
+        }:
             raise ValueError("each source needs exactly base_url and files")
         base = source["base_url"]
         if not isinstance(base, str) or not re.fullmatch(

@@ -1,5 +1,5 @@
 {
-    "name": "repoitories",
+    "name": "repos",
     "version": "0.0.0",
     "type": "module",
     "allowScripts": {
@@ -13,6 +13,6 @@
         "prettier-plugin-markdown-compact-tables": "^1.0.0",
         "prettier-plugin-powershell": "^2.2.1",
         "prettier-plugin-yaml": "^1.3.2",
-        "prettier-py": "^1.0.0"
+        "prettier-py": "^1.1.0"
     }
 }

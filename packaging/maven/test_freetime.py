@@ -110,7 +110,10 @@ class FreetimeTest(unittest.TestCase):
                 metadata.with_suffix(".xml.sha256").read_text(),
                 hashlib.sha256(metadata.read_bytes()).hexdigest(),
             )
-            self.assertEqual(import_release(root / "4.0.1", output, "4.0.1"), 0)
+            self.assertEqual(
+                import_release(root / "4.0.1", output, "4.0.1"),
+                0
+            )
             (root / "4.0.1/com/freetime/Core/4.0.1/Core-4.0.1.jar").write_text(
                 "changed"
             )

@@ -14,7 +14,10 @@ import yaml
 
 def versions_to_test(previous, candidate):
     known = {
-        int(build["versionCode"]): build for build in previous.get("Builds", [])
+        int(build["versionCode"]): build for build in previous.get(
+            "Builds",
+            []
+        )
     }
     versions = {
         int(build["versionCode"])
