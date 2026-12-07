@@ -5,7 +5,7 @@
             "asset_prefix": "xmrigui_"
         },
         {
-            "github_latest": "FreetimeMaker/License-Generator",
+            "github_latest": "FreetimeMaker/License-Generator-Linux",
             "asset_prefix": "license-gen_"
         }
     ],
@@ -15,7 +15,7 @@
             "asset_prefix": "xmrigui-"
         },
         {
-            "github_latest": "FreetimeMaker/License-Generator",
+            "github_latest": "FreetimeMaker/License-Generator-Linux",
             "asset_prefix": "license-gen-"
         }
     ]

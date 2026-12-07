@@ -1,6 +1,5 @@
+# Node.JS
 node_modules/
-site/
-.docmd/
 package-lock.json
 
 # Published package trees contain generated or signed metadata.
@@ -9,3 +8,4 @@ package-lock.json
 /maven/
 /fdroid/repo/
 /fdroid/archive/
+/packaging/linux/*-source-state.json
