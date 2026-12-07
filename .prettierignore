@@ -2,3 +2,10 @@ node_modules/
 site/
 .docmd/
 package-lock.json
+
+# Published package trees contain generated or signed metadata.
+/apt/
+/yum/
+/maven/
+/fdroid/repo/
+/fdroid/archive/

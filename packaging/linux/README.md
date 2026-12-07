@@ -31,11 +31,11 @@ stops the update before Git publication.
 
 Set these in **Settings → Secrets and variables → Actions** for both workflows:
 
-| Kind     | Name                    | Value                                                                                                                                    |
-| -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Secret   | `LINUX_GPG_PRIVATE_KEY` | ASCII-armored export of the dedicated repository secret key (`gpg --armor --export-secret-keys FINGERPRINT`), including the armor lines. |
-| Secret   | `LINUX_GPG_PASSPHRASE`  | Key passphrase; omit only if the key is unprotected.                                                                                     |
-| Variable | `LINUX_GPG_FINGERPRINT` | Full 40-hex-digit primary fingerprint of that certificate.                                                                               |
+| Kind | Name | Value |
+| --- | --- | --- |
+| Secret | `LINUX_GPG_PRIVATE_KEY` | ASCII-armored export of the dedicated repository secret key (`gpg --armor --export-secret-keys FINGERPRINT`), including the armor lines. |
+| Secret | `LINUX_GPG_PASSPHRASE` | Key passphrase; omit only if the key is unprotected. |
+| Variable | `LINUX_GPG_FINGERPRINT` | Full 40-hex-digit primary fingerprint of that certificate. |
 
 Use an RSA signing-capable key (RSA 3072 or stronger) for APT and RPM client
 compatibility. The key and passphrase are used in an isolated temporary GnuPG
