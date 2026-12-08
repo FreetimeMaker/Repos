@@ -73,6 +73,7 @@ jobs:
               with:
                   ref: main
                   persist-credentials: false
+                  lfs: true
             - name: Assemble and validate package repositories
               shell: bash
               run: |
@@ -90,11 +91,20 @@ jobs:
                     if git cat-file -e "HEAD:$path"; then paths+=("$path"); fi
                   done
                   mkdir _site
-                  # Preserve generated F-Droid pages and assets at their original paths.
-                  git archive HEAD -- "${paths[@]}" | tar -x -C _site \
+                  # Package checked-out LFS objects; git archive reads only pointer blobs.
+                  tar -cf - \
                     --exclude='fdroid/repo/status' \
-                    --exclude='fdroid/repo/*.log.gz'
+                    --exclude='fdroid/repo/*.log.gz' \
+                    -- "${paths[@]}" | tar -xf - -C _site
                   test -s _site/fdroid/repo/index.png
+
+                  (
+                    cd _site/fdroid/repo
+                    index_hash=$(unzip -p entry.jar entry.json | jq -er '.index.sha256')
+                    printf '%s  index-v2.json\n' "$index_hash" | sha256sum --check --strict
+                    jq -er '.packages[].versions[].file | select(.name | endswith(".apk")) | "\(.sha256)  .\(.name)"' index-v2.json \
+                      | sha256sum --check --strict
+                  )
 
                   touch _site/.nojekyll
                   if [[ -n "$(find _site -type l -print -quit)" ]]; then

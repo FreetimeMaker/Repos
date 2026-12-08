@@ -36,7 +36,8 @@ jobs:
               with:
                   node-version: 26
             - run: npm ci --ignore-scripts
-            - run: npx prettier --write ./
+            - run: npx prettier --write fdroid/
+              working-directory: .
             - name: Commit and push formatting changes
               shell: bash
               run: |
