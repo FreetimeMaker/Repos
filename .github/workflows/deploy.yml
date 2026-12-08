@@ -7,14 +7,18 @@ on:
             [
                 index.html,
                 style.css,
+                package.json,
+                package-lock.json,
                 CNAME,
                 apt/**,
                 yum/**,
                 maven/**,
+                luma-store/**,
 
                 public.gpg,
                 favicons/**,
                 packaging/site-counts.py,
+                packaging/luma-platform-catalogs.py,
                 .github/workflows/deploy.yml,
             ]
     workflow_run:
@@ -26,6 +30,8 @@ on:
 
         branches: [main]
         types: [completed]
+    schedule:
+        - cron: 37 4 * * *
     workflow_dispatch:
 
 permissions:
@@ -86,7 +92,7 @@ jobs:
                       }
                     test -s "fdroid/$section/entry.jar"
                   done
-                  paths=(index.html style.css CNAME favicons fdroid/repo)
+                  paths=(index.html style.css CNAME favicons fdroid/repo luma-store)
                   for path in apt yum maven public.gpg; do
                     if git cat-file -e "HEAD:$path"; then paths+=("$path"); fi
                   done
@@ -123,6 +129,17 @@ jobs:
                   fi
             - name: Render package catalogs and counts
               run: python3 packaging/site-counts.py _site
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 26
+            - run: npm ci --include=dev --ignore-scripts
+            - name: Build official Luma Store catalog
+              env:
+                  SUPABASE_URL: https://ndlaevedujqxhygbyxfh.supabase.co
+                  SUPABASE_PUBLISHABLE_KEY: sb_publishable_HlppI4ILiXV7DZkpyrDEhQ_ytb2vV6g
+              run: npx --no-install luma-store build _site/luma-store/catalog.json
+            - name: Generate Luma Store platform catalogs
+              run: python3 packaging/luma-platform-catalogs.py _site/luma-store/catalog.json
             - uses: actions/configure-pages@v6
             - uses: actions/upload-pages-artifact@v5
               with:

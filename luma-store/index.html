@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="referrer" content="no-referrer" />
+        <title>Luma Store Catalog</title>
+        <link rel="stylesheet" href="../style.css" />
+        <script type="module" src="catalog.js"></script>
+    </head>
+    <body>
+        <header class="hero">
+            <p class="eyebrow">Official Luma Store catalog</p>
+            <h1>Luma Store</h1>
+            <p>Browse the published apps from Luma Store.</p>
+            <nav aria-label="Related sites">
+                <a href="../">Freetime Repository</a>
+                <a href="https://luma.free-time.me">Luma Store website</a>
+            </nav>
+        </header>
+        <main>
+            <section class="package" aria-labelledby="apps-heading">
+                <h2 id="apps-heading">Apps</h2>
+                <nav aria-label="App platforms">
+                    <a href="./" data-platform="">All platforms</a>
+                    <a href="?platform=android" data-platform="android"
+                        >Android</a
+                    >
+                    <a href="?platform=windows" data-platform="windows"
+                        >Windows</a
+                    >
+                    <a href="?platform=linux" data-platform="linux">Linux</a>
+                </nav>
+                <p><a id="catalog-json" href="catalog.json">Catalog JSON</a></p>
+                <label for="search">Search apps</label>
+                <input id="search" type="search" disabled />
+                <p id="status" role="status"></p>
+                <div id="apps"></div>
+                <noscript
+                    >JavaScript is required to browse the catalog.</noscript
+                >
+            </section>
+        </main>
+    </body>
+</html>

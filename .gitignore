@@ -30,8 +30,3 @@ __pycache__/
 /private.gpg
 /freetime-archive-keyring.gpg
 node_modules/
-/winget/*.pfx
-/winget/*.p12
-/winget/freetime-maker.crt
-/winget/temp_secrets/
-/winget/catalog.generated.json
