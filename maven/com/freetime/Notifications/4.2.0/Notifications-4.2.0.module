@@ -1,0 +1,319 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.freetime",
+    "module": "Notifications",
+    "version": "4.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Notifications-4.2.0.jar",
+          "url": "Notifications-4.2.0.jar",
+          "size": 742,
+          "sha512": "f5cef127fe564a87ade67ecc08234af5e1d2e9c752250be0c344c5eb0e1989dfb5dc05cdc3ba894844699af04218d370be5eace11bb50bdfffd194e3d946eced",
+          "sha256": "776e2bd3091b86d8ce1d2bb8475c7062f32e193a8607f9b919e514247480be19",
+          "sha1": "78335647bb5b5725ce971d8d6cd11f809647811e",
+          "md5": "248ee84a8d809934bfdbe162b6bbf366"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "Notifications-4.2.0-sources.jar",
+          "url": "Notifications-4.2.0-sources.jar",
+          "size": 15171,
+          "sha512": "5d2ef0737edd4f22d906615320fcfb1f8ed1fc149ecf0f402f4f63e2467c6add736b051a7a0615fe5a52dfba2633791de293680ac215286b5097d12640f91973",
+          "sha256": "42bdf1b324949519daedeb6a12381b929f7f1277262f169c993354d17ae09d57",
+          "sha1": "838013ecf5ffde040bea51ddc35e0aaaab165956",
+          "md5": "459732271c68fec05becbff798cfce0e"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Notifications-4.2.0-android.aar",
+          "url": "Notifications-4.2.0-android.aar",
+          "size": 137954,
+          "sha512": "325da945b0267b5c3e1fbc770827ce9b47568e9ef916a876f68c70f18420e30186eb1218d7312b6a837bed2e3a7733ebebf050d11edcbc9e35b2566e51a224d1",
+          "sha256": "36032b2079100964e04e5f8709180b11f423b571012ee6024cf0b9c9d6a80dd3",
+          "sha1": "452cb4885d51c5f40eb7276da33434bf95c04f64",
+          "md5": "7b89574828d83268b9bb33df185e6351"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.19.1"
+          }
+        },
+        {
+          "group": "androidx.work",
+          "module": "work-runtime-ktx",
+          "version": {
+            "requires": "2.12.0"
+          }
+        },
+        {
+          "group": "androidx.datastore",
+          "module": "datastore-preferences",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Notifications-4.2.0-android.aar",
+          "url": "Notifications-4.2.0-android.aar",
+          "size": 137954,
+          "sha512": "325da945b0267b5c3e1fbc770827ce9b47568e9ef916a876f68c70f18420e30186eb1218d7312b6a837bed2e3a7733ebebf050d11edcbc9e35b2566e51a224d1",
+          "sha256": "36032b2079100964e04e5f8709180b11f423b571012ee6024cf0b9c9d6a80dd3",
+          "sha1": "452cb4885d51c5f40eb7276da33434bf95c04f64",
+          "md5": "7b89574828d83268b9bb33df185e6351"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "Notifications-4.2.0-android-sources.jar",
+          "url": "Notifications-4.2.0-android-sources.jar",
+          "size": 22132,
+          "sha512": "8ef4f024feda0e140b80015bca7a1d7b7cbd4e87f8f0de499baf940a531e8a904dbbf82a06cfc7e502807234b548fe91fe90394da0af96130ec4449480fce75e",
+          "sha256": "13237d56372a2ac684a0a5e4f10228675736ad232a0423c5eca35e24f1262565",
+          "sha1": "b606989d53521a9ccac090079f16e66fa0f319a9",
+          "md5": "87fc9b2e886f35ee95d2fb8195db4733"
+        }
+      ]
+    },
+    {
+      "name": "desktopApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Notifications-4.2.0-desktop.jar",
+          "url": "Notifications-4.2.0-desktop.jar",
+          "size": 131527,
+          "sha512": "1f59fa05df142057f974451bed3e8d17ad31c3137869e2fa004223863b5a103d29a5cde1a5afde26885db08025018359dbf6557c3cbfa043ea2a22addbe2bfce",
+          "sha256": "05248f0b0f5d8082a0cf16f4e6bfc611ce8b1a7fbf2a9a4499bfd631718b61da",
+          "sha1": "caa18eb2e13478674722889db8a8af0b5353413a",
+          "md5": "78d5397652a3e4d0ef83f85b7e6c18fc"
+        }
+      ]
+    },
+    {
+      "name": "desktopRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.freetime",
+          "module": "Core",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.json",
+          "module": "json",
+          "version": {
+            "requires": "20240303"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Notifications-4.2.0-desktop.jar",
+          "url": "Notifications-4.2.0-desktop.jar",
+          "size": 131527,
+          "sha512": "1f59fa05df142057f974451bed3e8d17ad31c3137869e2fa004223863b5a103d29a5cde1a5afde26885db08025018359dbf6557c3cbfa043ea2a22addbe2bfce",
+          "sha256": "05248f0b0f5d8082a0cf16f4e6bfc611ce8b1a7fbf2a9a4499bfd631718b61da",
+          "sha1": "caa18eb2e13478674722889db8a8af0b5353413a",
+          "md5": "78d5397652a3e4d0ef83f85b7e6c18fc"
+        }
+      ]
+    },
+    {
+      "name": "desktopSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "Notifications-4.2.0-desktop-sources.jar",
+          "url": "Notifications-4.2.0-desktop-sources.jar",
+          "size": 19866,
+          "sha512": "edb92e50d280bc782dc89ee1888e41ac301751aa2a94b18b9bddbeb24c221b0d7684bcce786b97f43b6e6b0da309b9a2eea25f263bc1fd0e78fd1e5e985a1bb3",
+          "sha256": "fa428bcd20386d2ee9e73fe96ad7d4ae8dd07f6ca27f95ccc37706e28c8cea81",
+          "sha1": "9a9e4bb675749daf63d4b48856bb2b5a8f18fbde",
+          "md5": "afc79bc7b953b871f5815fe87401f7e1"
+        }
+      ]
+    }
+  ]
+}
