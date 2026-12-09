@@ -1,0 +1,9 @@
+{
+    "repository": "FreetimeMaker/XMRiGUI-Linux",
+    "tag": "v2.2.0",
+    "commit": "d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b",
+    "formats": [
+        "apt",
+        "yum"
+    ]
+}

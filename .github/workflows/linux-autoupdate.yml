@@ -1,0 +1,45 @@
+name: Auto-update Linux package recipes
+
+on:
+    schedule:
+        - cron: 12 * * * *
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    actions: write
+
+concurrency:
+    group: linux-package-autoupdate
+    cancel-in-progress: false
+
+jobs:
+    update:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: main
+                  fetch-depth: 0
+            - name: Find newer stable Linux releases
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: python3 packaging/linux/update-recipes.py
+            - name: Push updated recipes to main and start package builds
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  git add -- packaging/linux/packages
+                  if git diff --cached --quiet; then exit 0; fi
+                  git -c user.name='github-actions[bot]' \
+                      -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                      commit -m 'Update Linux package source pins'
+                  bash packaging/push-main.sh
+                  status=0
+                  for workflow in apt-update.yml yum-update.yml; do
+                    gh workflow run "$workflow" --ref main || status=1
+                  done
+                  exit "$status"

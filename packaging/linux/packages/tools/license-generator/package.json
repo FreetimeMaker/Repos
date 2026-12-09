@@ -1,0 +1,9 @@
+{
+    "repository": "FreetimeMaker/License-Generator-Linux",
+    "tag": "v1.3.0",
+    "commit": "8cba4225fabad7d6dc54e1f9b2cbda70c5a9ebcc",
+    "formats": [
+        "apt",
+        "yum"
+    ]
+}

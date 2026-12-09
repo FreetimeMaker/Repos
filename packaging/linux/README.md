@@ -1,31 +1,27 @@
 # APT and YUM repositories
 
-## Package sources
+## Source recipes
 
-`sources.json` contains `apt` and `yum` arrays. Entries may be mixed:
+Each package lives at `packages/<category>/<package>/package.json`. The recipe
+records the upstream GitHub `repository`, the release `tag`, its full `commit`,
+and the supported `formats` (`apt`, `yum`, or both). The tag must still resolve
+to that commit. The hourly **Auto-update Linux package recipes** workflow
+commits newer stable releases directly to `main` and dispatches both package
+build workflows on `main`. It does not create pull requests or use force-push.
+Branch rules must allow the Actions token to push to `main`. Only configure
+trusted upstream repositories: new stable releases do not require a manual
+review. You can also update both fields manually.
 
-- **Latest release:** `github_latest` is a public GitHub `owner/repo`, and
-  `asset_prefix` is a literal filename prefix. The resolver asks GitHub for
-  the latest stable release and requires exactly one uploaded asset with that
-  prefix and the format's extension (`.deb` or `.rpm`). It checks the exact
-  tag-specific download URL and verifies the bytes against GitHub's asset
-  SHA-256 digest. XMRiGUI-Linux and gemfury-cli use this mode.
-- **Pinned:** `url` is the exact public GitHub release asset download URL,
-  including its tag and filename, and `sha256` is 64 lowercase hex digits
-  from `sha256sum` on the original asset. Use a pin if you need to retain a
-  specific version or if a release does not provide a usable asset digest.
-
-Only configure trusted upstreams: latest mode automatically publishes their
-next matching release. Do not replace bytes at a published package version.
-Filenames must be unique within each format.
-
-A nonempty list is the complete set for that format: keep older entries if
-they should remain available. An empty list is a no-op, not a request to
-unpublish a repository. To retire a whole repository, clear the list and remove
-its generated directory in a reviewed change. The build checks package metadata,
-not filenames: DEBs must be `amd64` or `all`, and binary RPMs must be `x86_64`
-or `noarch`. A failed download, checksum, architecture, or signature check
-stops the update before Git publication.
+The build checks out the pinned source and runs the local `build.sh` inside a
+network-disabled container. Each package directory owns its RPM `.spec` and
+`debian/control`, alongside `package.json` for source and update settings.
+This mirrors the per-package layout of Terra while keeping shared tooling for
+both formats; it does not require `anda` or Rhai. Prebuilt GitHub release assets are not used.
+The build job has read-only permissions and does not receive signing keys.
+Only after all packages build successfully does a separate job verify their
+architectures, sign metadata (and RPMs), and publish the complete package tree.
+Keep all desired packages in the recipe catalog. An empty format is rejected
+rather than replacing the published repository with an empty one.
 
 ## Shared signing configuration
 
@@ -48,19 +44,12 @@ with the new key so neither format is left serving stale signatures.
 
 ## Publishing
 
-Changes to the manifest or Linux packaging scripts trigger both update
-workflows on `main`. Both also run hourly (APT at :22 and YUM at :37 UTC), or you can dispatch
-either workflow on `main` from the Actions tab. Hourly runs skip downloading,
-building, and signing when the resolved URLs, digests, and signing fingerprint
-match `apt-source-state.json` or `yum-source-state.json` in this directory.
-Push and manual runs bypass that check; manually dispatch both workflows to
-republish key material when the primary fingerprint has not changed.
-Successful builds commit the generated `apt/` or `yum/` tree, `public.gpg`,
-and that format's source state together to `main` using `GITHUB_TOKEN`. The repository's branch
-rules must permit that push. Pushes are never forced; if another workflow
-advances `main` before the push, the workflow fetches and rebases before retrying.
-If the rebase conflicts, rerun against current `main`. The Pages workflow listens for successful Linux updates via `workflow_run`. A push by `GITHUB_TOKEN` does not trigger a
-new push workflow. Check that Pages deployed the update before using it.
+Recipe or packaging changes trigger builds on `main`. Hourly runs skip when the
+source recipes and signing fingerprint are unchanged; a manual run rebuilds.
+The signing job pushes to `main` with `GITHUB_TOKEN`, so branch rules must allow
+that push. GitHub Pages publishes the successful result at the existing URLs.
+When changing packaging for a previously published version, bump the package
+revision in the upstream package recipe so installed clients can upgrade.
 
 ## Client setup
 

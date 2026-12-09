@@ -1,0 +1,7 @@
+Package: license-gen
+Source: license-gen
+Version: @VERSION@
+Architecture: all
+Maintainer: Freetime Maker <FreetimeMaker@proton.me>
+Description: A CLI and GUI License chooser for Open Source Software.
+Depends: python3 (>= 3.9), python3-pyqt6

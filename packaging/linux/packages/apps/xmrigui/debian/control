@@ -1,0 +1,7 @@
+Package: xmrigui
+Source: xmrigui
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Freetime Maker <FreetimeMaker@proton.me>
+Description: GUI wrapper for XMRig.
+Depends: python3 (>= 3.10), python3-pyqt6, libuv1
