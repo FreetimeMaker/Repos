@@ -1,0 +1,6 @@
+• Redesigned the app and bottom navigation with Material 3 Expressive
+• Light and dark mode follow your system settings automatically
+• Added update and changelog notifications from GitHub and F-Droid
+• Updated donation links and fixed the Luma Store download link
+• Updated the Simplified Chinese translation
+• Added reproducibility checks for F-Droid builds
