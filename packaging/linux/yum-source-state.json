@@ -1,13 +1,34 @@
 {
+  "builder": "1c10c54d565d73c1d4782f7816db4603d0021748f72f52681418b92f057a68d0",
   "fingerprint": "E0C7B84FAF8A9BD74ED0D40592F06B1023F0829A",
-  "assets": [
-    {
-      "url": "https://github.com/FreetimeMaker/License-Generator-Linux/releases/download/v1.3.0/license-gen-1.3.0-1.fc45.noarch.rpm",
-      "sha256": "8160c79b83bd8e631174ab12b77cebee2707bd7d6752f3060725732a4e903d05"
+  "recipe_files": {
+    "packages/apps/xmrigui/build.sh": "5b807e741cefc340a88eecf5b5787e0bc55efd0d91d93d59309dd53e0a186402",
+    "packages/apps/xmrigui/debian/control": "1c22dc82f480bd03ebb575417c224cbe4c11ba3a31ba16d6c777f127d2544c18",
+    "packages/apps/xmrigui/package.json": "5f8db6f7bfabcff6ebef1eabee6a84b2cf1af2e0d6cad163ece155ec165bb064",
+    "packages/apps/xmrigui/xmrigui.spec": "024843bdcdc12d62ae85bde72c1846b726ff674838139380f688345cb64b2483",
+    "packages/tools/license-generator/build.sh": "462cbd0f291197efc4398fad591ff64a062d0fd268dd3f5474d10ddb681b56a0",
+    "packages/tools/license-generator/debian/control": "9b7c965b1bcfdf56ab9629ed6be9b339fd4e562ce0473a012fb50fdbc78aac6a",
+    "packages/tools/license-generator/license-gen.spec": "03aebf6ddbe039e2e5e7e6610953133108390f1f213f806230df12c1efca789b",
+    "packages/tools/license-generator/package.json": "6b83d6ebd21ed43fb8795d096f47e61a910eac2f1af1fd5bb3804483d39e4d11"
+  },
+  "recipes": {
+    "license-generator": {
+      "commit": "8cba4225fabad7d6dc54e1f9b2cbda70c5a9ebcc",
+      "formats": [
+        "apt",
+        "yum"
+      ],
+      "repository": "FreetimeMaker/License-Generator-Linux",
+      "tag": "v1.3.0"
     },
-    {
-      "url": "https://github.com/FreetimeMaker/XMRiGUI-Linux/releases/download/v2.2.0/xmrigui-2.2.0-1.fc45.x86_64.rpm",
-      "sha256": "638f88bb1b55ae1150916005072c5865891a1e3c849e0f9bfdbb6f38c692bb53"
+    "xmrigui": {
+      "commit": "d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b",
+      "formats": [
+        "apt",
+        "yum"
+      ],
+      "repository": "FreetimeMaker/XMRiGUI-Linux",
+      "tag": "v2.2.0"
     }
-  ]
+  }
 }
