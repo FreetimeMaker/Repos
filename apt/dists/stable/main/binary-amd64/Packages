@@ -5,10 +5,10 @@ Architecture: all
 Maintainer: Freetime Maker <FreetimeMaker@proton.me>
 Depends: python3 (>= 3.9), python3-pyqt6
 Filename: pool/main/license-gen_1.3.0_all.deb
-Size: 241388
-MD5sum: 0da4503828853eb2631d70bf856340ad
-SHA1: 4c190cec31bae4d1cd046181f1180d45d10e86c0
-SHA256: a023d9d2d1ce5ab200c461ee029a2669b4f873ad7bc669f5697e512152d0c987
+Size: 237048
+MD5sum: bed71cc6633b9c24359c7ca7b54f4e6d
+SHA1: 04e5a4d23eb2c8a275041d1c749aad377c38a094
+SHA256: 3a4b9d96c3e329085076bfc99d45a9c95cde36ab58103ef32b795ee0cab8fe90
 Description: A CLI and GUI License chooser for Open Source Software.
 
 Package: xmrigui
@@ -16,11 +16,11 @@ Source: xmrigui
 Version: 2.2.0
 Architecture: amd64
 Maintainer: Freetime Maker <FreetimeMaker@proton.me>
-Depends: python3 (>= 3.10), python3-pyqt6, libuv1-dev
+Depends: python3 (>= 3.10), python3-pyqt6, libuv1
 Filename: pool/main/xmrigui_2.2.0_amd64.deb
-Size: 31678
-MD5sum: abd64578ec7542900cd2c0311229c4bc
-SHA1: 458da2637b3ea507c445c01e559e6df5176f6bb0
-SHA256: c14c7b1d7d046120ffea268c7bd2638bb3259082feace9efbd074ac9f14bd954
+Size: 43100
+MD5sum: 0fd69a59ff17e649224e9406cf09a802
+SHA1: 6909f828059c8bd0ecbe9d672c7e92f4adbb75ab
+SHA256: 20609331606fc0b5dd6668fad99894f1c507cdb15d31510bee8491406f92c58a
 Description: GUI wrapper for XMRig.
 
