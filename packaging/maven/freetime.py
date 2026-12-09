@@ -170,7 +170,10 @@ def import_release(staged, output, version):
                 f"{stem}.{binary}",
             )
             if not split and name in roots:
-                required_files += (f"{stem}-android.aar", f"{stem}-desktop.jar")
+                required_files += (
+                    f"{stem}-android.aar",
+                    f"{stem}-desktop.jar"
+                )
             for required in required_files:
                 if required not in files:
                     raise ValueError(f"missing staged file: {required}")
