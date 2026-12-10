@@ -199,8 +199,14 @@ jobs:
                   retention-days: 1
 
     test-updates:
-        name: Test updates on F-Droid buildserver
-        needs: update-app
+        name: Test ${{ matrix.app }} on F-Droid buildserver
+        needs: [collect-apps, update-app]
+        if: github.ref == 'refs/heads/main' && needs.collect-apps.outputs.has_apps == 'true' && needs.update-app.result == 'success'
+        continue-on-error: true
+        strategy:
+            fail-fast: false
+            matrix:
+                app: ${{ fromJSON(needs.collect-apps.outputs.apps) }}
         runs-on: ubuntu-latest
         timeout-minutes: 180
         permissions:
@@ -212,8 +218,8 @@ jobs:
                   persist-credentials: false
             - uses: actions/download-artifact@v8
               with:
-                  pattern: update-result-*
-                  path: fdroid/update-results
+                  name: update-result-${{ matrix.app }}
+                  path: fdroid/update-results/${{ matrix.app }}
             - uses: actions/setup-python@v7
               with:
                   python-version: '3.15'
@@ -225,21 +231,32 @@ jobs:
               run: |
                   set -euo pipefail
                   mkdir -p fdroid-results
+                  changed=$(jq -r .changed update-results/*/result.json)
+                  if [[ "$changed" == 'false' ]]; then exit 0; fi
+                  test "$changed" = 'true'
                   docker pull "$BUILD_IMAGE"
                   docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
                   python3 ./test-metadata-updates.py
             - name: Upload build-tested updates
               uses: actions/upload-artifact@v7
               with:
-                  name: tested-updates
+                  name: tested-updates-${{ matrix.app }}
                   path: fdroid/tested-updates
-                  if-no-files-found: error
+                  if-no-files-found: ignore
                   retention-days: 1
+            - name: Make container diagnostics readable
+              if: ${{ !cancelled() }}
+              shell: bash
+              run: |
+                  if [ -d fdroid-results ]; then
+                    sudo find fdroid-results -type d -exec chmod a+rx {} +
+                    sudo find fdroid-results -type f -exec chmod a+r {} +
+                  fi
             - name: Upload build diagnostics
               if: ${{ !cancelled() }}
               uses: actions/upload-artifact@v7
               with:
-                  name: fdroid-build-results
+                  name: fdroid-build-results-${{ matrix.app }}
                   path: fdroid/fdroid-results
                   if-no-files-found: ignore
                   retention-days: 7
@@ -263,7 +280,7 @@ jobs:
             - name: Download update results
               uses: actions/download-artifact@v8
               with:
-                  name: tested-updates
+                  pattern: tested-updates-*
                   path: fdroid/update-results
 
             - uses: actions/setup-python@v7
@@ -279,6 +296,7 @@ jobs:
                   GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
               run: |
                   set -euo pipefail
+                  mkdir -p update-results
                   UPDATED_COUNT=0
                   while IFS= read -r RESULT_FILE; do
                     [ "$(jq -r '.changed' "$RESULT_FILE")" = 'true' ] || continue
