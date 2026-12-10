@@ -26,7 +26,9 @@ Bash. Only `build/public-maven/` goes to the write-enabled job, which does not
 check out or run upstream code. It validates that the root, Android, and desktop
 publications are present, preserves existing versioned files, merges artifact
 metadata, and regenerates checksums. Starting with `v4.1.0`, the importer also
-requires `Store`, `Updater`, and `Games`.
+requires `Store`, `Updater`, and `Games`. After publishing, the workflow keeps
+only the three newest stable releases per managed module and updates Maven
+metadata and its checksums. This retention does not apply to HTTPS mirrors.
 
 The checksum-pinned HTTPS manifest below still syncs when the upstream tag is
 unchanged or its build fails. An empty manifest is a no-op for that sync. Keep

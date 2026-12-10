@@ -66,17 +66,12 @@ def latest_tag(lines):
 
 def already_published(tag, state):
     key = tag_key(tag)
-    return (
-        state.exists()
-        and tag_key(state.read_text(encoding="ascii").strip()) >= key
-    )
+    return state.exists() and tag_key(state.read_text(encoding="ascii").strip()) >= key
 
 
 def merged_metadata(incoming, existing, artifact, version):
     if metadata_versions(incoming, artifact) != {version}:
-        raise ValueError(
-            f"staged metadata must list only {version}: {artifact}"
-        )
+        raise ValueError(f"staged metadata must list only {version}: {artifact}")
     if not existing.exists():
         return incoming.read_bytes(), {version}
     versions = metadata_versions(existing, artifact)
@@ -141,17 +136,16 @@ def import_release(staged, output, version):
         modules += MODULES_SINCE_4_1_0
     roots = set(modules)
     targets = {
-        module + suffix
-        for module in modules
-        for suffix in ("-android", "-desktop")
+        module + suffix for module in modules for suffix in (
+            "-android",
+            "-desktop"
+        )
     }
     # Unified releases attach target binaries to the root Maven coordinate.
     split = bool(targets & artifacts.keys())
     expected = roots | targets if split else roots
     if missing := expected - artifacts.keys():
-        raise ValueError(
-            f"missing staged publications: {', '.join(sorted(missing))}"
-        )
+        raise ValueError(f"missing staged publications: {', '.join(sorted(missing))}")
 
     # Feed the existing importer a local manifest so it performs its normal layout,
     # checksum and immutable-release checks before installing any files.
@@ -213,12 +207,56 @@ def import_release(staged, output, version):
         return sync(manifest, output, work)
 
 
+def prune_releases(output):
+    for module in MODULES + MODULES_SINCE_4_1_0:
+        artifact = f"com/freetime/{module}"
+        metadata = checked_path(output, f"{artifact}/{METADATA}")
+        if not metadata.is_file():
+            continue
+        versions = metadata_versions(metadata, artifact)
+        if any(not re.fullmatch(VERSION, version) for version in versions):
+            raise ValueError(f"expected stable versions for {artifact}")
+        ordered = sorted(versions, key=version_key, reverse=True)
+        if len(ordered) <= 3:
+            continue
+        removed = set(ordered[3:])
+        directories = [checked_path(
+            output,
+            f"{artifact}/{v}"
+        ) for v in removed]
+        root = xml_root(metadata)
+        versioning = root.find("versioning")
+        entries = versioning.find("versions")
+        for node in list(entries):
+            if node.text in removed:
+                entries.remove(node)
+        for field in ("latest", "release"):
+            node = versioning.find(field)
+            if node is None:
+                node = ET.SubElement(versioning, field)
+            node.text = ordered[0]
+        metadata.write_bytes(
+            ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+        )
+        for algorithm, digest in hashes(metadata).items():
+            checksum = checked_path(
+                output,
+                f"{artifact}/{METADATA}.{algorithm}"
+            )
+            checksum.write_text(digest + "\n", encoding="ascii")
+        for directory in directories:
+            shutil.rmtree(directory)
+        print(f"{artifact}: pruned {', '.join(ordered[3:])}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser(
-        "select", help="read git ls-remote --tags output from stdin"
+        "select",
+        help="read git ls-remote --tags output from stdin"
     )
+    commands.add_parser("prune", help="keep the newest three managed releases")
     publish = commands.add_parser("publish", help="import a staged repository")
     publish.add_argument("tag")
     publish.add_argument("staged", type=Path)
@@ -228,10 +266,13 @@ def main():
             tag, commit = latest_tag(sys.stdin)
             if already_published(tag, STATE):
                 print(
-                    f"{tag}: already at or beyond this release", file=sys.stderr
+                    f"{tag}: already at or beyond this release",
+                    file=sys.stderr
                 )
             else:
                 print(f"tag={tag}\ncommit={commit}")
+        elif args.command == "prune":
+            prune_releases(OUTPUT)
         elif not already_published(args.tag, STATE):
             count = import_release(args.staged, OUTPUT, args.tag[1:])
             STATE.write_text(args.tag + "\n", encoding="ascii")

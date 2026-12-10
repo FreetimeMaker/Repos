@@ -160,6 +160,9 @@ jobs:
                   TAG: ${{ needs.build.outputs.tag }}
               run: python3 packaging/maven/freetime.py publish "$TAG" "$RUNNER_TEMP/freetime-core-maven"
 
+            - name: Keep the latest three Freetime Maven versions
+              run: python3 packaging/maven/freetime.py prune
+
             - name: Commit and push Maven updates
               shell: bash
               run: |

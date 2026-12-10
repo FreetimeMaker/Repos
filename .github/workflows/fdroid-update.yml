@@ -129,6 +129,9 @@ jobs:
               run: |
                   set -euo pipefail
                   fdroid checkupdates --auto --autoonly --allow-dirty "$APP_ID"
+                  if [[ "$APP_ID" == com.freetime.lumastore ]]; then
+                    python3 ./align-lumastore-candidate.py "metadata/$APP_ID.yml"
+                  fi
                   if python3 ./check-metadata-update.py "$APP_ID" "metadata/$APP_ID.yml"; then
                     :
                   else
@@ -178,13 +181,15 @@ jobs:
               run: |
                   set -euo pipefail
                   mkdir -p update-result/metadata
+                  BASE_METADATA=$(git rev-parse "HEAD:fdroid/metadata/$APP_ID.yml")
                   jq -n \
+                    --arg base_metadata "$BASE_METADATA" \
                     --arg app_id "$APP_ID" \
                     --arg changed "$CHANGED" \
                     --arg version "$VERSION" \
                     --arg version_code "$VERSION_CODE" \
                     --arg source_code "$SOURCE_CODE" \
-                    '{app_id:$app_id,changed:($changed == "true"),version:$version,version_code:$version_code,source_code:$source_code}' \
+                    '{app_id:$app_id,base_metadata:$base_metadata,changed:($changed == "true"),version:$version,version_code:$version_code,source_code:$source_code}' \
                     > update-result/result.json
                   if [ "$CHANGED" = 'true' ]; then
                     cp "metadata/$APP_ID.yml" "update-result/metadata/$APP_ID.yml"
@@ -305,8 +310,11 @@ jobs:
                     VERSION_CODE="$(jq -r '.version_code' "$RESULT_FILE")"
                     SOURCE_CODE="$(jq -r '.source_code' "$RESULT_FILE" | sed 's#/$##')"
                     RESULT_DIR="$(dirname "$RESULT_FILE")"
-                    if ! python3 ./check-metadata-update.py "$APP_ID" "$RESULT_DIR/metadata/$APP_ID.yml"; then
-                      echo "::warning::Skipping stale or historical metadata update for $APP_ID."
+                    # Source checks and build verification ran before this artifact was approved.
+                    if ! BASE_METADATA=$(jq -er '.base_metadata' "$RESULT_FILE") ||
+                       ! CURRENT_METADATA=$(git rev-parse "HEAD:fdroid/metadata/$APP_ID.yml") ||
+                       [[ "$BASE_METADATA" != "$CURRENT_METADATA" ]]; then
+                      echo "::warning::Skipping $APP_ID because its metadata changed since the update check or the baseline is missing."
                       continue
                     fi
                     cp "$RESULT_DIR/metadata/$APP_ID.yml" "metadata/$APP_ID.yml"
