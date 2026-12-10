@@ -220,10 +220,10 @@ def prune_releases(output):
         if len(ordered) <= 3:
             continue
         removed = set(ordered[3:])
-        directories = [checked_path(
-            output,
-            f"{artifact}/{v}"
-        ) for v in removed]
+        directories = [metadata.parent / version for version in ordered[3:]]
+        for directory in directories:
+            if directory.is_symlink() or not directory.is_dir():
+                raise ValueError(f"not a regular directory: {directory}")
         root = xml_root(metadata)
         versioning = root.find("versioning")
         entries = versioning.find("versions")
