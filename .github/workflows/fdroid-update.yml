@@ -729,6 +729,7 @@ jobs:
                   chmod 600 keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
 
             - name: Update F-Droid Repo
+              id: publish-repo
               shell: bash
               env:
                   RUN_FDROID_MAIN: 'true'
@@ -740,6 +741,7 @@ jobs:
                   bash ./fdroid-bot.sh
 
             - name: Restore temporary config and remove secrets
+              id: cleanup-publisher
               if: always()
               shell: bash
               run: |
@@ -747,6 +749,24 @@ jobs:
                   rm -f keystore.p12 Luma-Store.jks SuperSMP-Companion-KeyStore.jks GeoWeather-KeyStore.jks
                   rm -rf temp_secrets
                   sudo rm -rf /opt/gradlew-fdroid
+
+            - name: Upload F-Droid publisher diagnostics
+              if: ${{ !cancelled() && steps.publish-repo.outcome == 'failure' && steps.cleanup-publisher.outcome == 'success' }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fdroid-publisher-${{ github.run_attempt }}
+                  path: |
+                      fdroid/
+                      !fdroid/**/config.yml
+                      !fdroid/**/config.py
+                      !fdroid/**/*.p12
+                      !fdroid/**/*.jks
+                      !fdroid/**/*.keystore
+                      !fdroid/**/*.pem
+                      !fdroid/**/*.key
+                      !fdroid/**/temp_secrets/**
+                  if-no-files-found: ignore
+                  retention-days: 7
 
             - name: Commit generated repository files
               shell: bash
