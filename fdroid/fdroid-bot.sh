@@ -41,10 +41,11 @@ echo "==> Securing F-Droid config permissions..."
 chmod 600 config.yml
 
 echo
-echo "==> Building all apps..."
-echo "fdroid build --all --stop"
+echo "==> Building the latest version of each app..."
+# Retained recipes are history, not candidates for a new publication.
+echo "fdroid build --all --latest --stop"
 
-fdroid build --all --stop
+fdroid build --all --latest --stop
 
 force_current_build() {
     local app_id="$1"

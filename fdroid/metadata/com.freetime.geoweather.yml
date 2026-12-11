@@ -23,13 +23,6 @@ Repo: https://github.com/FreetimeMaker/GeoWeather.git
 Binaries: https://github.com/FreetimeMaker/GeoWeather/releases/download/v%v/GeoWeather-v%v.apk
 
 Builds:
-    - versionName: 4.7.3
-      versionCode: 92
-      commit: 9d5877dde1d6c7de890b0cab9eba7dbec352fb31
-      subdir: app
-      gradle:
-          - yes
-
     - versionName: 4.7.6
       versionCode: 95
       commit: dff41781a6a8d931eba003983cf6d436551093cd
