@@ -38,9 +38,16 @@ Builds:
       gradle:
           - yes
 
+    - versionName: 4.4.4
+      versionCode: 34
+      commit: 1fae35fd6d8db338f23cf53fa795329133f34469
+      subdir: app
+      gradle:
+          - yes
+
 AllowedAPKSigningKeys: b2d882225565f0a6e5dde62de1e3a0869177c08b713f8bccdae57d8ad29f1ef2
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 4.4.2
-CurrentVersionCode: 32
+CurrentVersion: 4.4.4
+CurrentVersionCode: 34
