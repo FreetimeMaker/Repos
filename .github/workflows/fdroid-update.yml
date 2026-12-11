@@ -345,6 +345,7 @@ jobs:
                   PY
                     UPDATED_COUNT=$((UPDATED_COUNT + 1))
                   done < <(find update-results -type f -name result.json | sort)
+                  python3 ./prune-metadata-builds.py
                   # Refresh listings and release notes for the selected builds.
                   bash ./changelogs.sh
                   python3 ./sync-fastlane.py

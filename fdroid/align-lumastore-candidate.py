@@ -6,8 +6,19 @@ from pathlib import Path
 
 import yaml
 
+
+class MetadataLoader(yaml.SafeLoader):
+    # F-Droid treats yes/no as strings, not YAML 1.1 booleans.
+    yaml_implicit_resolvers = {
+        key: [entry for entry in entries if entry[0] != "tag:yaml.org,2002:bool"]
+        if key in "yYnNoO"
+        else entries
+        for key, entries in yaml.SafeLoader.yaml_implicit_resolvers.items()
+    }
+
+
 path = Path(sys.argv[1])
-metadata = yaml.safe_load(path.read_bytes())
+metadata = yaml.load(path.read_bytes(), Loader=MetadataLoader)
 for build in metadata.get("Builds", []):
     if int(build["versionCode"]) != 34:
         continue
