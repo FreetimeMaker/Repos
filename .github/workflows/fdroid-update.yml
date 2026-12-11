@@ -129,9 +129,7 @@ jobs:
               run: |
                   set -euo pipefail
                   fdroid checkupdates --auto --autoonly --allow-dirty "$APP_ID"
-                  if [[ "$APP_ID" == com.freetime.lumastore ]]; then
-                    python3 ./align-lumastore-candidate.py "metadata/$APP_ID.yml"
-                  fi
+
                   if python3 ./check-metadata-update.py "$APP_ID" "metadata/$APP_ID.yml"; then
                     :
                   else

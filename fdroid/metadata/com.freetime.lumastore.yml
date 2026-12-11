@@ -44,6 +44,8 @@ Builds:
       subdir: app
       gradle:
           - yes
+      postbuild: >-
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f -P 16 4 "$$OUT$$" "$$OUT$$.aligned" && mv -- "$$OUT$$.aligned" "$$OUT$$"
 
 AllowedAPKSigningKeys: b2d882225565f0a6e5dde62de1e3a0869177c08b713f8bccdae57d8ad29f1ef2
 
